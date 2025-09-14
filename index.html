@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Music Journey</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Poppins:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #111827;
+    }
+    .gradient-text {
+      background: linear-gradient(45deg, #ec4899, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-link:hover {
+      text-decoration: underline;
+    }
+    .album-cover {
+      transition: transform 0.2s;
+      object-fit: cover;
+      width: 100%;
+      height: 250px;
+      border-radius: 0.5rem;
+    }
+    .album-cover:hover {
+      transform: scale(1.02);
+    }
+    .bio {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #d1d5db;
+    }
+    .youtube-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      color: #3b82f6;
+      font-weight: 600;
+    }
+    .youtube-link:hover {
+      color: #60a5fa;
+    }
+  </style>
+</head>
+<body class="text-white">
+  <div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+      <a href="https://okyderana.vercel.app/" target="_blank"
+         class="gradient-text text-lg font-bold hover:underline text-center md:text-left">
+        Visit my website
+      </a>
+      <div class="flex flex-col items-center">
+        <h1 class="text-5xl font-black gradient-text tracking-tight text-center font-popins">
+          Music Journey
+        </h1>
+        <p class="text-xl gradient-text mt-2 text-center font-popins">
+          Explore the top songs through the decades.
+        </p>
+      </div>
+      <a href="https://okybcat.vercel.app/" target="_blank"
+         class="gradient-text text-lg font-bold hover:underline text-center md:text-right max-w-xs">
+        Play the cat game <br>
+        <span class="text-sm font-normal">(Help the hungry cat build its home by eating veggies)</span>
+      </a>
+    </header>
+
+    <!-- Year Selector -->
+    <div class="flex justify-center items-center gap-4 mb-10 p-4 bg-gray-800 rounded-lg shadow-lg">
+      <label for="year" class="font-bold text-lg">Select Year:</label>
+      <select id="year" class="bg-gray-700 text-white border border-gray-600 rounded-lg px-4 py-2 focus:outline-none">
+        <!-- Options injected via JS -->
+      </select>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div id="song1" class="bg-gray-900 p-6 rounded-lg shadow-lg">
+        <h2 class="text-2xl font-bold text-blue-400 mb-4">#1 Song</h2>
+        <div id="song1-content" class="text-gray-300 italic">Select a year...</div>
+      </div>
+      <div id="song2" class="bg-gray-900 p-6 rounded-lg shadow-lg">
+        <h2 class="text-2xl font-bold text-indigo-400 mb-4">#2 Song</h2>
+        <div id="song2-content" class="text-gray-300 italic">Select a year...</div>
+      </div>
+      <div id="song3" class="bg-gray-900 p-6 rounded-lg shadow-lg">
+        <h2 class="text-2xl font-bold text-purple-400 mb-4">#3 Song</h2>
+        <div id="song3-content" class="text-gray-300 italic">Select a year...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dataset: Top 3 Billboard #1 songs for each year (1940-2025)
+    const dataset = {
+      1940: {
+        song1: {
+          title: "I'll Never Smile Again",
+          artist: "Tommy Dorsey feat. Frank Sinatra",
+          album: "I'll Never Smile Again",
+          bio: "Tommy Dorsey was a jazz trombonist and bandleader, known as the 'Sentimental Gentleman of Swing.' Frank Sinatra, his vocalist, became one of the most iconic voices of the 20th century."
+        },
+        song2: {
+          title: "Only Forever",
+          artist: "Bing Crosby",
+          album: "Only Forever",
+          bio: "Bing Crosby was a legendary singer and actor, known for his smooth baritone voice and as one of the best-selling recording artists of all time."
+        },
+        song3: {
+          title: "Frenesi",
+          artist: "Artie Shaw",
+          album: "Frenesi",
+          bio: "Artie Shaw was a jazz clarinetist and bandleader, famous for his innovative arrangements and as one of the most popular bandleaders of the swing era."
+        }
+      },
+      1941: {
+        song1: {
+          title: "Chattanooga Choo Choo",
+          artist: "Glenn Miller",
+          album: "Chattanooga Choo Choo",
+          bio: "Glenn Miller was a trombonist and bandleader, whose unique sound made him one of the best-selling recording artists from 1939 to 1943."
+        },
+        song2: {
+          title: "Amapola (Pretty Little Poppy)",
+          artist: "Jimmy Dorsey",
+          album: "Amapola",
+          bio: "Jimmy Dorsey was a saxophonist and bandleader, known for his smooth, melodic style and popular hits during the big band era."
+        },
+        song3: {
+          title: "Maria Elena",
+          artist: "Jimmy Dorsey",
+          album: "Maria Elena",
+          bio: "Jimmy Dorsey's orchestra was one of the most popular big bands of the 1930s and 1940s, known for its lush arrangements."
+        }
+      },
+      1942: {
+        song1: {
+          title: "White Christmas",
+          artist: "Bing Crosby",
+          album: "Holiday Inn",
+          bio: "Bing Crosby's 'White Christmas' is one of the best-selling singles of all time, cementing his legacy as a cultural icon."
+        },
+        song2: {
+          title: "(I've Got a Gal In) Kalamazoo",
+          artist: "Glenn Miller",
+          album: "Orchestra Wives",
+          bio: "Glenn Miller's orchestra was a defining sound of the swing era, and this song became an instant classic."
+        },
+        song3: {
+          title: "Blues in the Night",
+          artist: "Woody Herman",
+          album: "Blues in the Night",
+          bio: "Woody Herman was a clarinetist and bandleader, known for his innovative jazz ensembles and energetic performances."
+        }
+      },
+      1943: {
+        song1: {
+          title: "Paper Doll",
+          artist: "The Mills Brothers",
+          album: "Paper Doll",
+          bio: "The Mills Brothers were a jazz and pop vocal quartet, famous for their intricate harmonies and innovative vocal techniques."
+        },
+        song2: {
+          title: "You'll Never Know",
+          artist: "Dick Haymes",
+          album: "You'll Never Know",
+          bio: "Dick Haymes was a popular singer and actor, known for his smooth voice and romantic ballads."
+        },
+        song3: {
+          title: "I've Heard That Song Before",
+          artist: "Harry James",
+          album: "I've Heard That Song Before",
+          bio: "Harry James was a trumpeter and bandleader, famous for his high-energy swing music and as a mentor to Frank Sinatra."
+        }
+      },
+      1944: {
+        song1: {
+          title: "Swinging On A Star",
+          artist: "Bing Crosby",
+          album: "Going My Way",
+          bio: "Bing Crosby's 'Swinging On A Star' won an Academy Award for Best Original Song, showcasing his versatility as an entertainer."
+        },
+        song2: {
+          title: "I'll Be Seeing You",
+          artist: "Bing Crosby",
+          album: "I'll Be Seeing You",
+          bio: "This song became a classic wartime ballad, highlighting Crosby's ability to convey deep emotion."
+        },
+        song3: {
+          title: "You Always Hurt The One You Love",
+          artist: "The Mills Brothers",
+          album: "You Always Hurt The One You Love",
+          bio: "The Mills Brothers' harmonies and vocal arrangements influenced generations of vocal groups."
+        }
+      },
+      1945: {
+        song1: {
+          title: "Rum and Coca-Cola",
+          artist: "The Andrews Sisters",
+          album: "Rum and Coca-Cola",
+          bio: "The Andrews Sisters were a hugely popular close harmony singing group, known for their boogie-woogie style and wartime hits."
+        },
+        song2: {
+          title: "Sentimental Journey",
+          artist: "Les Brown & Doris Day",
+          album: "Sentimental Journey",
+          bio: "Doris Day's collaboration with Les Brown launched her career as one of the most beloved singers and actresses of the 20th century."
+        },
+        song3: {
+          title: "Till The End Of Time",
+          artist: "Perry Como",
+          album: "Till The End Of Time",
+          bio: "Perry Como was a crooner with a relaxed singing style, becoming one of the most popular vocalists of the 1940s and 1950s."
+        }
+      },
+      1946: {
+        song1: {
+          title: "Prisoner of Love",
+          artist: "Perry Como",
+          album: "Prisoner of Love",
+          bio: "Perry Como's smooth voice and easygoing manner made him a favorite on radio and television for decades."
+        },
+        song2: {
+          title: "The Gypsy",
+          artist: "The Ink Spots",
+          album: "The Gypsy",
+          bio: "The Ink Spots were pioneers of rhythm and blues, known for their smooth harmonies and innovative vocal techniques."
+        },
+        song3: {
+          title: "Five Minutes More",
+          artist: "Frank Sinatra",
+          album: "Five Minutes More",
+          bio: "Frank Sinatra's early career with Tommy Dorsey and Columbia Records established him as a leading vocalist of the era."
+        }
+      },
+      1947: {
+        song1: {
+          title: "Near You",
+          artist: "Francis Craig",
+          album: "Near you",
+          bio: "Francis Craig was a pianist and bandleader, best known for this million-selling hit."
+        },
+        song2: {
+          title: "Peg o' My Heart",
+          artist: "The Harmonicats",
+          album: "Peg o' My Heart",
+          bio: "The Harmonicats were a harmonica trio whose unique sound made them one of the most popular instrumental groups of the 1940s."
+        },
+        song3: {
+          title: "Heartaches",
+          artist: "Ted Weems",
+          album: "Heartaches",
+          bio: "Ted Weems was a bandleader known for his sweet, sentimental ballads and innovative arrangements."
+        }
+      },
+      1948: {
+        song1: {
+          title: "Twelfth Street Rag",
+          artist: "Pee Wee Hunt",
+          album: "Twelfth Street Rag",
+          bio: "Pee Wee Hunt was a trombonist and bandleader, known for reviving this classic ragtime tune."
+        },
+        song2: {
+          title: "Now Is the Hour",
+          artist: "Bing Crosby",
+          album: "Now Is the Hour",
+          bio: "Bing Crosby's rendition of this Maori song became a global hit, showcasing his ability to cross cultural boundaries."
+        },
+        song3: {
+          title: "Buttons and Bows",
+          artist: "Dinah Shore",
+          album: "Buttons and Bows",
+          bio: "Dinah Shore was a singer and actress, known for her warm contralto voice and as a television personality."
+        }
+      },
+      1949: {
+        song1: {
+          title: "(Ghost) Riders in the Sky",
+          artist: "Vaughn Monroe",
+          album: "(Ghost) Riders in the Sky",
+          bio: "Vaughn Monroe was a baritone singer and bandleader, known for his deep voice and cowboy-themed hits."
+        },
+        song2: {
+          title: "Some Enchanted Evening",
+          artist: "Perry Como",
+          album: "Some Enchanted Evening",
+          bio: "Perry Como's smooth vocals and relaxed style made him a household name in the post-war era."
+        },
+        song3: {
+          title: "Mule Train",
+          artist: "Frankie Laine",
+          album: "Mule Train",
+          bio: "Frankie Laine was a singer with a powerful voice, known for his western-themed songs and energetic performances."
+        }
+      },
+      1950: {
+        song1: {
+          title: "Goodnight, Irene",
+          artist: "Gordon Jenkins & The Weavers",
+          album: "Goodnight, Irene",
+          bio: "The Weavers were a folk group whose harmonies and social consciousness influenced the folk revival of the 1950s and 1960s."
+        },
+        song2: {
+          title: "Mona Lisa",
+          artist: "Nat King Cole",
+          album: "Mona Lisa",
+          bio: "Nat King Cole was a jazz pianist and vocalist, known for his smooth voice and as one of the first African-American artists to host a television variety show."
+        },
+        song3: {
+          title: "Third Man Theme",
+          artist: "Anton Karas",
+          album: "The Third Man (soundtrack)",
+          bio: "Anton Karas was a zither player whose theme for 'The Third Man' became an international hit."
+        }
+      },
+      1951: {
+        song1: {
+          title: "Too Young",
+          artist: "Nat King Cole",
+          album: "Too Young",
+          bio: "Nat King Cole's velvety voice and sophisticated style made him one of the most beloved singers of the 20th century."
+        },
+        song2: {
+          title: "Come On-a My House",
+          artist: "Rosemary Clooney",
+          album: "Come On-a My House",
+          bio: "Rosemary Clooney was a pop and jazz singer, known for her warm voice and as a television personality."
+        },
+        song3: {
+          title: "Because of You",
+          artist: "Tony Bennett",
+          album: "Because of You",
+          bio: "Tony Bennett is a legendary jazz and pop singer, known for his smooth voice and timeless interpretations of American standards."
+        }
+      },
+      1952: {
+        song1: {
+          title: "Blue Tango",
+          artist: "Leroy Anderson",
+          album: "Blue Tango",
+          bio: "Leroy Anderson was a composer known for his light concert music, including this instrumental hit."
+        },
+        song2: {
+          title: "I Saw Mommy Kissing Santa Claus",
+          artist: "Jimmy Boyd",
+          album: "I Saw Mommy Kissing Santa Claus",
+          bio: "Jimmy Boyd was a child star whose holiday hit became a classic Christmas song."
+        },
+        song3: {
+          title: "Here in My Heart",
+          artist: "Al Martino",
+          album: "Here in My Heart",
+          bio: "Al Martino was a tenor known for his romantic ballads and as a pioneer of Italian-American pop music."
+        }
+      },
+      1953: {
+        song1: {
+          title: "Song from Moulin Rouge",
+          artist: "Percy Faith",
+          album: "Song from Moulin Rouge",
+          bio: "Percy Faith was a bandleader and composer, known for his lush orchestral arrangements and easy-listening style."
+        },
+        song2: {
+          title: "Vaya Con Dios",
+          artist: "Les Paul & Mary Ford",
+          album: "Vaya Con Dios",
+          bio: "Les Paul was a guitar virtuoso and inventor, while Mary Ford was a singer; together, they pioneered multi-track recording."
+        },
+        song3: {
+          title: "I Believe",
+          artist: "Frankie Laine",
+          album: "I Believe",
+          bio: "Frankie Laine's powerful voice and dramatic style made him a star of the 1950s, known for his emotional ballads."
+        }
+      },
+      1954: {
+        song1: {
+          title: "Little Things Mean a Lot",
+          artist: "Kitty Kallen",
+          album: "Little Things Mean a Lot",
+          bio: "Kitty Kallen was a popular singer of the 1940s and 1950s, known for her warm voice and emotional delivery."
+        },
+        song2: {
+          title: "Secret Love",
+          artist: "Doris Day",
+          album: "Secret Love",
+          bio: "Doris Day was a singer and actress, known for her wholesome image and as one of the most popular stars of the 1950s and 1960s."
+        },
+        song3: {
+          title: "Sh-Boom",
+          artist: "The Crew-Cuts",
+          album: "Sh-Boom",
+          bio: "The Crew-Cuts were a Canadian vocal quartet, known for their doo-wop style and as pioneers of rock and roll."
+        }
+      },
+      1955: {
+        song1: {
+          title: "Cherry Pink and Apple Blossom White",
+          artist: "Perez Prado",
+          album: "Cherry Pink and Apple Blossom White",
+          bio: "Perez Prado was a Cuban bandleader and composer, known as the 'King of the Mambo.'"
+        },
+        song2: {
+          title: "Rock Around the Clock",
+          artist: "Bill Haley & His Comets",
+          album: "Rock Around the Clock",
+          bio: "Bill Haley & His Comets were pioneers of rock and roll, and this song is often considered the first rock and roll hit."
+        },
+        song3: {
+          title: "Autumn Leaves",
+          artist: "Roger Williams",
+          album: "Autumn Leaves",
+          bio: "Roger Williams was a pianist known for his lush, romantic arrangements of popular songs."
+        }
+      },
+      1956: {
+        song1: {
+          title: "Heartbreak Hotel",
+          artist: "Elvis Presley",
+          album: "Heartbreak Hotel",
+          bio: "Elvis Presley, the 'King of Rock and Roll,' revolutionized popular music with his energetic performances and unique voice."
+        },
+        song2: {
+          title: "Don't Be Cruel",
+          artist: "Elvis Presley",
+          album: "Elvis Presley",
+          bio: "Elvis Presley's early hits established him as a cultural icon and one of the most influential musicians of the 20th century."
+        },
+        song3: {
+          title: "Hound Dog",
+          artist: "Elvis Presley",
+          album: "Elvis Presley",
+          bio: "Elvis Presley's dynamic stage presence and powerful voice made him a global superstar."
+        }
+      },
+      1957: {
+        song1: {
+          title: "All Shook Up",
+          artist: "Elvis Presley",
+          album: "All Shook Up",
+          bio: "Elvis Presley's string of hits in the 1950s defined the rock and roll era and made him a household name."
+        },
+        song2: {
+          title: "(Let Me Be Your) Teddy Bear",
+          artist: "Elvis Presley",
+          album: "Loving You",
+          bio: "Elvis Presley's romantic ballads showcased his versatility as a vocalist and performer."
+        },
+        song3: {
+          title: "Jailhouse Rock",
+          artist: "Elvis Presley",
+          album: "Jailhouse Rock",
+          bio: "Elvis Presley's film and music career made him one of the most recognizable entertainers in the world."
+        }
+      },
+      1958: {
+        song1: {
+          title: "Nel Blu Dipinto di Blu (Volare)",
+          artist: "Domenico Modugno",
+          album: "Nel Blu Dipinto di Blu (Volare)",
+          bio: "Domenico Modugno was an Italian singer-songwriter, known for this international hit that became a standard."
+        },
+        song2: {
+          title: "At the Hop",
+          artist: "Danny & The Juniors",
+          album: "At the Hop",
+          bio: "Danny & The Juniors were a doo-wop group whose energetic hits captured the spirit of the 1950s."
+        },
+        song3: {
+          title: "It's All in the Game",
+          artist: "Tommy Edwards",
+          album: "It's All in the Game",
+          bio: "Tommy Edwards was a singer whose smooth voice and romantic ballads made him a star of the 1950s."
+        }
+      },
+      1959: {
+        song1: {
+          title: "The Battle of New Orleans",
+          artist: "Johnny Horton",
+          album: "The Battle of New Orleans",
+          bio: "Johnny Horton was a country singer known for his historical ballads and storytelling songs."
+        },
+        song2: {
+          title: "Mack the Knife",
+          artist: "Bobby Darin",
+          album: "That's All",
+          bio: "Bobby Darin was a singer and actor, known for his versatility and as a pioneer of the Las Vegas entertainment scene."
+        },
+        song3: {
+          title: "Sleep Walk",
+          artist: "Santo & Johnny",
+          album: "Sleep Walk",
+          bio: "Santo & Johnny were a duo known for their instrumental hit, which became a classic of the steel guitar."
+        }
+      },
+      1960: {
+        song1: {
+          title: "Theme from A Summer Place",
+          artist: "Percy Faith",
+          album: "Theme from A Summer Place",
+          bio: "Percy Faith was a bandleader and composer, known for his lush orchestral arrangements and easy-listening style."
+        },
+        song2: {
+          title: "El Paso",
+          artist: "Marty Robbins",
+          album: "Gunfighter Ballads and Trail Songs",
+          bio: "Marty Robbins was a country singer known for his storytelling songs and as a pioneer of the Nashville Sound."
+        },
+        song3: {
+          title: "Running Bear",
+          artist: "Johnny Preston",
+          album: "Running Bear",
+          bio: "Johnny Preston was a pop singer whose dramatic ballads became hits in the early 1960s."
+        }
+      },
+      1961: {
+        song1: {
+          title: "Tossin' and Turnin'",
+          artist: "Bobby Lewis",
+          album: "Tossin' and Turnin'",
+          bio: "Bobby Lewis was a singer whose powerful voice and energetic style made him a star of the early 1960s."
+        },
+        song2: {
+          title: "Hit the Road Jack",
+          artist: "Ray Charles",
+          album: "Genius + Soul = Jazz",
+          bio: "Ray Charles was a legendary singer and pianist, known for his soulful voice and as a pioneer of soul music."
+        },
+        song3: {
+          title: "Pony Time",
+          artist: "Chubby Checker",
+          album: "Pony Time",
+          bio: "Chubby Checker was a singer known for popularizing the twist dance craze and as a pioneer of rock and roll."
+        }
+      },
+      1962: {
+        song1: {
+          title: "Stranger on the Shore",
+          artist: "Mr. Acker Bilk",
+          album: "Stranger on the Shore",
+          bio: "Mr. Acker Bilk was a clarinetist known for his distinctive sound and as a leading figure in the British jazz scene."
+        },
+        song2: {
+          title: "I Can't Stop Loving You",
+          artist: "Ray Charles",
+          album: "Modern Sounds in Country and Western Music",
+          bio: "Ray Charles' groundbreaking album blended country and R&B, showcasing his versatility and innovation."
+        },
+        song3: {
+          title: "Soldier Boy",
+          artist: "The Shirelles",
+          album: "Soldier Boy",
+          bio: "The Shirelles were a girl group whose harmonies and romantic songs made them pioneers of the girl group sound."
+        }
+      },
+      1963: {
+        song1: {
+          title: "Sugar Shack",
+          artist: "Jimmy Gilmer and the Fireballs",
+          album: "Sugar Shack",
+          bio: "Jimmy Gilmer and the Fireballs were a rock and roll band known for their energetic hits and instrumental prowess."
+        },
+        song2: {
+          title: "Surfin' U.S.A.",
+          artist: "The Beach Boys",
+          album: "Surfin' U.S.A.",
+          bio: "The Beach Boys were a rock band known for their vocal harmonies and as pioneers of the California Sound."
+        },
+        song3: {
+          title: "Blue Velvet",
+          artist: "Bobby Vinton",
+          album: "Blue Velvet",
+          bio: "Bobby Vinton was a singer known for his smooth voice and romantic ballads, earning him the nickname 'The Polish Prince.'"
+        }
+      },
+      1964: {
+        song1: {
+          title: "I Want to Hold Your Hand",
+          artist: "The Beatles",
+          album: "Meet the Beatles!",
+          bio: "The Beatles were a rock band from Liverpool, England, who became the most influential band in the history of popular music."
+        },
+        song2: {
+          title: "Hello, Dolly!",
+          artist: "Louis Armstrong",
+          album: "Hello, Dolly!",
+          bio: "Louis Armstrong was a jazz trumpeter and vocalist, known for his distinctive voice and as a founding figure of jazz."
+        },
+        song3: {
+          title: "Oh, Pretty Woman",
+          artist: "Roy Orbison",
+          album: "Oh, Pretty Woman",
+          bio: "Roy Orbison was a singer-songwriter known for his powerful voice, emotional ballads, and distinctive sunglasses."
+        }
+      },
+      1965: {
+        song1: {
+          title: "Wooly Bully",
+          artist: "Sam the Sham & the Pharaohs",
+          album: "Wooly Bully",
+          bio: "Sam the Sham & the Pharaohs were a rock and roll band known for their energetic performances and novelty hits."
+        },
+        song2: {
+          title: "(I Can't Get No) Satisfaction",
+          artist: "The Rolling Stones",
+          album: "Out of Our Heads",
+          bio: "The Rolling Stones are a rock band known for their blues-infused rock and as one of the most enduring bands in history."
+        },
+        song3: {
+          title: "Help!",
+          artist: "The Beatles",
+          album: "Help!",
+          bio: "The Beatles' innovative songwriting and studio techniques revolutionized popular music in the 1960s."
+        }
+      },
+      1966: {
+        song1: {
+          title: "The Ballad of the Green Berets",
+          artist: "SSgt. Barry Sadler",
+          album: "The Ballad of the Green Berets",
+          bio: "SSgt. Barry Sadler was a soldier and singer whose patriotic ballad became an anthem of the Vietnam War era."
+        },
+        song2: {
+          title: "Cherish",
+          artist: "The Association",
+          album: "And Then... Along Comes the Association",
+          bio: "The Association were a pop band known for their intricate vocal harmonies and as pioneers of the sunshine pop genre."
+        },
+        song3: {
+          title: "Reach Out I'll Be There",
+          artist: "Four Tops",
+          album: "Reach Out",
+          bio: "The Four Tops were a vocal quartet known for their soulful harmonies and as Motown legends."
+        }
+      },
+      1967: {
+        song1: {
+          title: "To Sir with Love",
+          artist: "Lulu",
+          album: "To Sir with Love",
+          bio: "Lulu is a Scottish singer and actress, known for her powerful voice and as a pop icon of the 1960s."
+        },
+        song2: {
+          title: "Light My Fire",
+          artist: "The Doors",
+          album: "The Doors",
+          bio: "The Doors were a rock band known for their poetic lyrics, psychedelic sound, and the charismatic frontman Jim Morrison."
+        },
+        song3: {
+          title: "Ode to Billie Joe",
+          artist: "Bobbie Gentry",
+          album: "Ode to Billie Joe",
+          bio: "Bobbie Gentry was a singer-songwriter known for her storytelling songs and as a pioneer of country-pop."
+        }
+      },
+      1968: {
+        song1: {
+          title: "Hey Jude",
+          artist: "The Beatles",
+          album: "Hey Jude",
+          bio: "The Beatles' 'Hey Jude' became an anthem of hope and unity, showcasing their ability to create timeless music."
+        },
+        song2: {
+          title: "Love Is Blue",
+          artist: "Paul Mauriat",
+          album: "Love Is Blue",
+          bio: "Paul Mauriat was a French orchestra leader known for his lush, easy-listening arrangements."
+        },
+        song3: {
+          title: "Honey",
+          artist: "Bobby Goldsboro",
+          album: "Honey",
+          bio: "Bobby Goldsboro was a singer-songwriter known for his sentimental ballads and storytelling songs."
+        }
+      },
+      1969: {
+        song1: {
+          title: "Sugar, Sugar",
+          artist: "The Archies",
+          album: "Everything's Archie",
+          bio: "The Archies were a fictional band created for a cartoon series, but their bubblegum pop hits became real-life chart-toppers."
+        },
+        song2: {
+          title: "Aquarius/Let the Sunshine In",
+          artist: "The 5th Dimension",
+          album: "The Age of Aquarius",
+          bio: "The 5th Dimension were a vocal group known for their harmonies and as pioneers of the soul and pop fusion."
+        },
+        song3: {
+          title: "I Can't Get Next to you",
+          artist: "The Temptations",
+          album: "Puzzle People",
+          bio: "The Temptations were a vocal group known for their choreography, harmonies, and as Motown legends."
+        }
+      },
+      1970: {
+        song1: {
+          title: "Bridge over Troubled Water",
+          artist: "Simon & Garfunkel",
+          album: "Bridge over Troubled Water",
+          bio: "Simon & Garfunkel were a folk-rock duo known for their harmonies and poetic lyrics, becoming icons of the 1960s and 1970s."
+        },
+        song2: {
+          title: "Raindrops Keep Fallin' on My Head",
+          artist: "B.J. Thomas",
+          album: "Raindrops Keep Fallin' on My Head",
+          bio: "B.J. Thomas was a singer known for his smooth voice and as a pioneer of country-pop and soft rock."
+        },
+        song3: {
+          title: "Venus",
+          artist: "Shocking Blue",
+          album: "At Home",
+          bio: "Shocking Blue were a Dutch rock band known for their psychedelic sound and the hit 'Venus,' which became a global success."
+        }
+      },
+      1971: {
+        song1: {
+          title: "Joy to the World",
+          artist: "Three Dog Night",
+          album: "Naturally",
+          bio: "Three Dog Night were a rock band known for their powerful vocals and as pioneers of the 1970s rock scene."
+        },
+        song2: {
+          title: "Maggie May",
+          artist: "Rod Stewart",
+          album: "Every Picture Tells a Story",
+          bio: "Rod Stewart is a singer-songwriter known for his raspy voice and as a rock and pop icon."
+        },
+        song3: {
+          title: "It's Too Late",
+          artist: "Carole King",
+          album: "Tapestry",
+          bio: "Carole King is a singer-songwriter known for her deeply personal lyrics and as a pioneer of the singer-songwriter genre."
+        }
+      },
+      1972: {
+        song1: {
+          title: "The First Time Ever I Saw Your Face",
+          artist: "Roberta Flack",
+          album: "The First Time Ever I Saw Your Face",
+          bio: "Roberta Flack is a singer known for her soulful voice and as a pioneer of the quiet storm genre."
+        },
+        song2: {
+          title: "Alone Again (Naturally)",
+          artist: "Gilbert O'Sullivan",
+          album: "Back to Front",
+          bio: "Gilbert O'Sullivan is a singer-songwriter known for his introspective lyrics and catchy melodies."
+        },
+        song3: {
+          title: "American Pie",
+          artist: "Don McLean",
+          album: "American Pie",
+          bio: "Don McLean is a singer-songwriter known for his poetic lyrics and the iconic song 'American Pie.'"
+        }
+      },
+      1973: {
+        song1: {
+          title: "Tie a Yellow Ribbon 'Round the Ole Oak Tree",
+          artist: "Tony Orlando and Dawn",
+          album: "Tie a Yellow Ribbon 'Round the Ole Oak Tree",
+          bio: "Tony Orlando and Dawn were a pop group known for their harmonies and feel-good hits of the 1970s."
+        },
+        song2: {
+          title: "Bad, Bad Leroy Brown",
+          artist: "Jim Croce",
+          album: "Life and Times",
+          bio: "Jim Croce was a singer-songwriter known for his storytelling songs and folk-rock style."
+        },
+        song3: {
+          title: "Killing Me Softly with His Song",
+          artist: "Roberta Flack",
+          album: "Killing Me Softly",
+          bio: "Roberta Flack's emotional delivery and soulful voice made her one of the most respected vocalists of her time."
+        }
+      },
+      1974: {
+        song1: {
+          title: "The Way We Were",
+          artist: "Barbra Streisand",
+          album: "The Way We Were",
+          bio: "Barbra Streisand is a singer and actress known for her powerful voice and as one of the best-selling artists of all time."
+        },
+        song2: {
+          title: "Seasons in the Sun",
+          artist: "Terry Jacks",
+          album: "Seasons in the Sun",
+          bio: "Terry Jacks is a singer known for his folk-pop hits and as a pioneer of the Canadian music scene."
+        },
+        song3: {
+          title: "Love's Theme",
+          artist: "Love Unlimited Orchestra",
+          album: "Rhapsody in White",
+          bio: "Love Unlimited Orchestra was a group created by Barry White, known for their lush, romantic instrumental hits."
+        }
+      },
+      1975: {
+        song1: {
+          title: "Love Will Keep Us Together",
+          artist: "Captain & Tennille",
+          album: "Love Will Keep Us Together",
+          bio: "Captain & Tennille were a pop duo known for their harmonies and feel-good hits of the 1970s."
+        },
+        song2: {
+          title: "Rhinestone Cowboy",
+          artist: "Glen Campbell",
+          album: "Rhinestone Cowboy",
+          bio: "Glen Campbell was a singer and guitarist known for his smooth voice and as a pioneer of country-pop."
+        },
+        song3: {
+          title: "Fame",
+          artist: "David Bowie",
+          album: "Young Americans",
+          bio: "David Bowie was a singer-songwriter known for his innovative music, theatrical persona, and as a pioneer of glam rock."
+        }
+      },
+      1976: {
+        song1: {
+          title: "Silly Love Songs",
+          artist: "Wings",
+          album: "Wings at the Speed of Sound",
+          bio: "Wings were a rock band led by Paul McCartney, known for their melodic pop-rock and harmonies."
+        },
+        song2: {
+          title: "Don't Go Breaking My Heart",
+          artist: "Elton John & Kiki Dee",
+          album: "Don't Go Breaking My Heart",
+          bio: "Elton John is a singer-songwriter known for his piano skills, flamboyant style, and as a pop-rock icon."
+        },
+        song3: {
+          title: "Play That Funky Music",
+          artist: "Wild Cherry",
+          album: "Wild Cherry",
+          bio: "Wild Cherry were a funk band known for their energetic hits and as pioneers of the disco era."
+        }
+      },
+      1977: {
+        song1: {
+          title: "Tonight's the Night (Gonna Be Alright)",
+          artist: "Rod Stewart",
+          album: "A Night on the Town",
+          bio: "Rod Stewart's raspy voice and rock-pop fusion made him one of the most successful artists of the 1970s and 1980s."
+        },
+        song2: {
+          title: "I Just Want to Be Your Everything",
+          artist: "Andy Gibb",
+          album: "Flowing Rivers",
+          bio: "Andy Gibb was a singer and the younger brother of the Bee Gees, known for his pop hits and teen idol status."
+        },
+        song3: {
+          title: "Best of My Love",
+          artist: "The Emotions",
+          album: "Rejoice",
+          bio: "The Emotions were a soul and R&B group known for their harmonies and as pioneers of the disco era."
+        }
+      },
+      1978: {
+        song1: {
+          title: "Shadow Dancing",
+          artist: "Andy Gibb",
+          album: "Shadow Dancing",
+          bio: "Andy Gibb's pop hits and charismatic persona made him a star of the late 1970s."
+        },
+        song2: {
+          title: "Night Fever",
+          artist: "Bee Gees",
+          album: "Saturday Night Fever",
+          bio: "The Bee Gees were a pop group known for their falsetto harmonies and as pioneers of the disco era."
+        },
+        song3: {
+          title: "Stayin' Alive",
+          artist: "Bee Gees",
+          album: "Saturday Night Fever",
+          bio: "The Bee Gees' contribution to the 'Saturday Night Fever' soundtrack defined the disco era and made them global superstars."
+        }
+      },
+      1979: {
+        song1: {
+          title: "My Sharona",
+          artist: "The Knack",
+          album: "Get the Knack",
+          bio: "The Knack were a rock band known for their power-pop hits and as part of the new wave movement."
+        },
+        song2: {
+          title: "Bad Girls",
+          artist: "Donna Summer",
+          album: "Bad Girls",
+          bio: "Donna Summer was the 'Queen of Disco,' known for her powerful voice and as a pioneer of electronic dance music."
+        },
+        song3: {
+          title: "Ring My Bell",
+          artist: "Anita Ward",
+          album: "Songs of Love",
+          bio: "Anita Ward was a singer known for her disco hits and as a one-hit wonder of the late 1970s."
+        }
+      },
+      1980: {
+        song1: {
+          title: "Call Me",
+          artist: "Blondie",
+          album: "Autoamerican",
+          bio: "Blondie were a new wave band known for their punk-pop fusion and the iconic frontwoman Debbie Harry."
+        },
+        song2: {
+          title: "Another Brick in the Wall, Pt. 2",
+          artist: "Pink Floyd",
+          album: "The Wall",
+          bio: "Pink Floyd were a progressive rock band known for their conceptual albums, innovative sound, and theatrical performances."
+        },
+        song3: {
+          title: "Magic",
+          artist: "Olivia Newton-John",
+          album: "Xanadu",
+          bio: "Olivia Newton-John was a singer and actress known for her soft rock and pop hits, and as a cultural icon of the 1970s and 1980s."
+        }
+      },
+      1981: {
+        song1: {
+          title: "Bette Davis Eyes",
+          artist: "Kim Carnes",
+          album: "Mistaken Identity",
+          bio: "Kim Carnes is a singer-songwriter known for her raspy voice and as a pioneer of the 1980s pop-rock scene."
+        },
+        song2: {
+          title: "Endless Love",
+          artist: "Diana Ross & Lionel Richie",
+          album: "Endless Love",
+          bio: "Diana Ross and Lionel Richie are both legendary artists, known for their soulful voices and as icons of Motown and pop music."
+        },
+        song3: {
+          title: "Physical",
+          artist: "Olivia Newton-John",
+          album: "Physical",
+          bio: "Olivia Newton-John's 'Physical' became an anthem of the 1980s, showcasing her versatility as a pop and country artist."
+        }
+      },
+      1982: {
+        song1: {
+          title: "Physical",
+          artist: "Olivia Newton-John",
+          album: "Physical",
+          bio: "Olivia Newton-John's energetic pop hits and charismatic persona made her a global superstar of the 1980s."
+        },
+        song2: {
+          title: "Eye of the Tiger",
+          artist: "Survivor",
+          album: "Eye of the Tiger",
+          bio: "Survivor were a rock band known for their anthemic hits and as pioneers of the 1980s rock scene."
+        },
+        song3: {
+          title: "Ebony and Ivory",
+          artist: "Paul McCartney & Stevie Wonder",
+          album: "Tug of War",
+          bio: "Paul McCartney and Stevie Wonder are both legendary artists, known for their innovative music and as icons of pop and soul."
+        }
+      },
+      1983: {
+        song1: {
+          title: "Every Breath You Take",
+          artist: "The Police",
+          album: "Synchronicity",
+          bio: "The Police were a rock band known for their reggae-infused sound and the iconic frontman Sting."
+        },
+        song2: {
+          title: "Billie Jean",
+          artist: "Michael Jackson",
+          album: "Thriller",
+          bio: "Michael Jackson was the 'King of Pop,' known for his innovative music, dance moves, and as a global cultural icon."
+        },
+        song3: {
+          title: "Flashdance... What a Feeling",
+          artist: "Irene Cara",
+          album: "Flashdance",
+          bio: "Irene Cara was a singer and actress known for her powerful voice and as a star of the 1980s pop and R&B scene."
+        }
+      },
+      1984: {
+        song1: {
+          title: "When Doves Cry",
+          artist: "Prince",
+          album: "Purple Rain",
+          bio: "Prince was a singer-songwriter known for his innovative music, flamboyant style, and as a pioneer of funk and pop."
+        },
+        song2: {
+          title: "Like a Virgin",
+          artist: "Madonna",
+          album: "Like a Virgin",
+          bio: "Madonna is the 'Queen of Pop,' known for her provocative style, powerful voice, and as a cultural icon."
+        },
+        song3: {
+          title: "Wake Me Up Before You Go-Go",
+          artist: "Wham!",
+          album: "Make It Big",
+          bio: "Wham! were a pop duo known for their catchy hits and as pioneers of the 1980s pop scene."
+        }
+      },
+      1985: {
+        song1: {
+          title: "Careless Whisper",
+          artist: "George Michael",
+          album: "Make It Big",
+          bio: "George Michael was a singer-songwriter known for his soulful voice and as a pop icon of the 1980s and 1990s."
+        },
+        song2: {
+          title: "Like a Virgin",
+          artist: "Madonna",
+          album: "Like a Virgin",
+          bio: "Madonna's influence on pop culture and music made her one of the most iconic artists of all time."
+        },
+        song3: {
+          title: "Out of Touch",
+          artist: "Daryl Hall & John Oates",
+          album: "Big Bam Boom",
+          bio: "Daryl Hall & John Oates were a pop-rock duo known for their harmonies and as pioneers of the 1980s soul-pop scene."
+        }
+      },
+      1986: {
+        song1: {
+          title: "That's What Friends Are For",
+          artist: "Dionne & Friends",
+          album: "That's What Friends Are For",
+          bio: "Dionne Warwick is a singer known for her smooth voice and as a pioneer of pop and R&B music."
+        },
+        song2: {
+          title: "Say You, Say Me",
+          artist: "Lionel Richie",
+          album: "Dancing on the Ceiling",
+          bio: "Lionel Richie is a singer-songwriter known for his soulful ballads and as a pop and R&B icon."
+        },
+        song3: {
+          title: "The Power of Love",
+          artist: "Huey Lewis and the News",
+          album: "Back to the Future",
+          bio: "Huey Lewis and the News were a rock band known for their energetic hits and as pioneers of the 1980s rock scene."
+        }
+      },
+      1987: {
+        song1: {
+          title: "Walk Like an Egyptian",
+          artist: "The Bangles",
+          album: "Different Light",
+          bio: "The Bangles were a pop-rock band known for their harmonies and as pioneers of the 1980s alternative scene."
+        },
+        song2: {
+          title: "Faith",
+          artist: "George Michael",
+          album: "Faith",
+          bio: "George Michael's 'Faith' album became a global phenomenon, showcasing his talent as a singer-songwriter."
+        },
+        song3: {
+          title: "I Wanna Dance with Somebody (Who Loves Me)",
+          artist: "Whitney Houston",
+          album: "Whitney",
+          bio: "Whitney Houston was a singer known for her powerful voice and as one of the best-selling artists of all time."
+        }
+      },
+      1988: {
+        song1: {
+          title: "Faith",
+          artist: "George Michael",
+          album: "Faith",
+          bio: "George Michael's influence on pop music and culture made him one of the most respected artists of his generation."
+        },
+        song2: {
+          title: "Need You Tonight",
+          artist: "INXS",
+          album: "Kick",
+          bio: "INXS were a rock band known for their new wave sound and the charismatic frontman Michael Hutchence."
+        },
+        song3: {
+          title: "Got My Mind Set on you",
+          artist: "George Harrison",
+          album: "Cloud Nine",
+          bio: "George Harrison was a singer-songwriter and former Beatle, known for his spiritual lyrics and innovative music."
+        }
+      },
+      1989: {
+        song1: {
+          title: "Look Away",
+          artist: "Chicago",
+          album: "Chicago 19",
+          bio: "Chicago were a rock band known for their brass section, harmonies, and as pioneers of the 1970s and 1980s rock scene."
+        },
+        song2: {
+          title: "My Prerogative",
+          artist: "Bobby Brown",
+          album: "Don't Be Cruel",
+          bio: "Bobby Brown was a singer known for his new jack swing style and as a pioneer of the 1980s R&B scene."
+        },
+        song3: {
+          title: "Every Rose Has Its Thorn",
+          artist: "Poison",
+          album: "Open Up and Say... Ahh!",
+          bio: "Poison were a glam metal band known for their energetic hits and as pioneers of the 1980s hair metal scene."
+        }
+      },
+      1990: {
+        song1: {
+          title: "Hold On",
+          artist: "Wilson Phillips",
+          album: "Wilson Phillips",
+          bio: "Wilson Phillips were a vocal group known for their harmonies and as pioneers of the 1990s pop scene."
+        },
+        song2: {
+          title: "It Must Have Been Love",
+          artist: "Roxette",
+          album: "Pretty Woman",
+          bio: "Roxette were a pop-rock duo known for their catchy hits and as pioneers of the 1980s and 1990s pop scene."
+        },
+        song3: {
+          title: "Nothing Compares 2 U",
+          artist: "Sinead O'Connor",
+          album: "I Do Not Want What I Haven't Got",
+          bio: "Sinead O'Connor was a singer known for her powerful voice, emotional delivery, and as a cultural icon."
+        }
+      },
+      1991: {
+        song1: {
+          title: "(Everything I Do) I Do It for you",
+          artist: "Bryan Adams",
+          album: "Waking Up the Neighbours",
+          bio: "Bryan Adams is a singer-songwriter known for his raspy voice and as a rock and pop icon."
+        },
+        song2: {
+          title: "One More Try",
+          artist: "Timmy T",
+          album: "One More Try",
+          bio: "Timmy T was a singer known for his new jack swing hits and as a one-hit wonder of the early 1990s."
+        },
+        song3: {
+          title: "Unbelievable",
+          artist: "EMF",
+          album: "Schubert Dip",
+          bio: "EMF were a rock band known for their alternative hits and as pioneers of the 1990s Britpop scene."
+        }
+      },
+      1992: {
+        song1: {
+          title: "End of the Road",
+          artist: "Boyz II Men",
+          album: "Cooleyhighharmony",
+          bio: "Boyz II Men were a vocal group known for their harmonies and as pioneers of the 1990s R&B scene."
+        },
+        song2: {
+          title: "I Will Always Love You",
+          artist: "Whitney Houston",
+          album: "The Bodyguard",
+          bio: "Whitney Houston's rendition of this song became one of the best-selling singles of all time, showcasing her unmatched vocal range."
+        },
+        song3: {
+          title: "Save the Best for Last",
+          artist: "Vanessa Williams",
+          album: "The Comfort Zone",
+          bio: "Vanessa Williams is a singer and actress known for her powerful voice and as a pioneer of the 1990s R&B and pop scene."
+        }
+      },
+      1993: {
+        song1: {
+          title: "I Will Always Love You",
+          artist: "Whitney Houston",
+          album: "The Bodyguard",
+          bio: "Whitney Houston's iconic performance of this song cemented her legacy as one of the greatest vocalists of all time."
+        },
+        song2: {
+          title: "That's the Way Love Goes",
+          artist: "Janet Jackson",
+          album: "janet.",
+          bio: "Janet Jackson is a singer known for her innovative music, powerful voice, and as a pop and R&B icon."
+        },
+        song3: {
+          title: "Can't Help Falling in Love",
+          artist: "UB40",
+          album: "Promises and Lies",
+          bio: "UB40 were a reggae band known for their smooth sound and as pioneers of the 1980s and 1990s reggae-pop scene."
+        }
+      },
+      1994: {
+        song1: {
+          title: "The Sign",
+          artist: "Ace of Base",
+          album: "The Sign",
+          bio: "Ace of Base were a pop group known for their catchy hits and as pioneers of the 1990s Eurodance scene."
+        },
+        song2: {
+          title: "I Swear",
+          artist: "All-4-One",
+          album: "All-4-One",
+          bio: "All-4-One were a vocal group known for their harmonies and as pioneers of the 1990s R&B and pop scene."
+        },
+        song3: {
+          title: "I'll Make Love to you",
+          artist: "Boyz II Men",
+          album: "II",
+          bio: "Boyz II Men's smooth harmonies and romantic ballads made them one of the most successful R&B groups of the 1990s."
+        }
+      },
+      1995: {
+        song1: {
+          title: "Gangsta's Paradise",
+          artist: "Coolio feat. L.V.",
+          album: "Dangerous Minds",
+          bio: "Coolio was a rapper known for his smooth flow and as a pioneer of the 1990s West Coast hip-hop scene."
+        },
+        song2: {
+          title: "Waterfalls",
+          artist: "TLC",
+          album: "CrazySexyCool",
+          bio: "TLC were a girl group known for their harmonies, powerful messages, and as pioneers of the 1990s R&B and hip-hop scene."
+        },
+        song3: {
+          title: "Creep",
+          artist: "TLC",
+          album: "CrazySexyCool",
+          bio: "TLC's influence on pop culture and music made them one of the most iconic girl groups of all time."
+        }
+      },
+      1996: {
+        song1: {
+          title: "Macarena (Bayside Boys Mix)",
+          artist: "Los Del Río",
+          album: "Macarena",
+          bio: "Los Del Río were a Spanish duo known for their energetic hits and as pioneers of the 1990s Latin pop scene."
+        },
+        song2: {
+          title: "One Sweet Day",
+          artist: "Mariah Carey & Boyz II Men",
+          album: "Daydream",
+          bio: "Mariah Carey is a singer known for her five-octave vocal range and as a pop and R&B icon."
+        },
+        song3: {
+          title: "Because You Loved Me",
+          artist: "Celine Dion",
+          album: "Falling into You",
+          bio: "Celine Dion is a singer known for her powerful voice and as one of the best-selling artists of all time."
+        }
+      },
+      1997: {
+        song1: {
+          title: "Candle in the Wind 1997",
+          artist: "Elton John",
+          album: "Candle in the Wind 1997",
+          bio: "Elton John is a singer-songwriter known for his piano skills, powerful voice, and as a pop and rock icon."
+        },
+        song2: {
+          title: "I'll Be Missing You",
+          artist: "Puff Daddy & Faith Evans feat. 112",
+          album: "No Way Out",
+          bio: "Puff Daddy is a rapper and producer known for his influence on the 1990s hip-hop scene and as a cultural icon."
+        },
+        song3: {
+          title: "Wannabe",
+          artist: "Spice Girls",
+          album: "Spice",
+          bio: "The Spice Girls were a pop group known for their energetic hits and as pioneers of the 1990s girl power movement."
+        }
+      },
+      1998: {
+        song1: {
+          title: "Too Close",
+          artist: "Next",
+          album: "Welcome II Nextasy",
+          bio: "Next were a vocal group known for their harmonies and as pioneers of the 1990s R&B scene."
+        },
+        song2: {
+          title: "The Boy Is Mine",
+          artist: "Brandy & Monica",
+          album: "The Boy Is Mine",
+          bio: "Brandy and Monica are both R&B singers known for their powerful voices and as icons of the 1990s R&B scene."
+        },
+        song3: {
+          title: "You're Still the One",
+          artist: "Shania Twain",
+          album: "Come On Over",
+          bio: "Shania Twain is a singer known for her powerful voice and as a pioneer of the 1990s country-pop scene."
+        }
+      },
+      1999: {
+        song1: {
+          title: "Believe",
+          artist: "Cher",
+          album: "Believe",
+          bio: "Cher is a singer and actress known for her powerful voice and as a pop and cultural icon."
+        },
+        song2: {
+          title: "No Scrubs",
+          artist: "TLC",
+          album: "FanMail",
+          bio: "TLC's influence on pop culture and music made them one of the most iconic girl groups of all time."
+        },
+        song3: {
+          title: "Angel of Mine",
+          artist: "Monica",
+          album: "The Boy Is Mine",
+          bio: "Monica is a singer known for her powerful voice and as an icon of the 1990s and 2000s R&B scene."
+        }
+      },
+      2000: {
+        song1: {
+          title: "Breathe",
+          artist: "Faith Hill",
+          album: "Breathe",
+          bio: "Faith Hill is a country singer known for her powerful voice and as a pioneer of the 1990s and 2000s country-pop scene."
+        },
+        song2: {
+          title: "Smooth",
+          artist: "Santana feat. Rob Thomas",
+          album: "Supernatural",
+          bio: "Santana is a guitarist known for his Latin-infused rock sound, and Rob Thomas is a singer known for his powerful voice."
+        },
+        song3: {
+          title: "Maria Maria",
+          artist: "Santana feat. The Product G&B",
+          album: "Supernatural",
+          bio: "Santana's collaboration with The Product G&B showcased his ability to blend Latin, rock, and R&B into global hits."
+        }
+      },
+      2001: {
+        song1: {
+          title: "Hanging by a Moment",
+          artist: "Lifehouse",
+          album: "No Name Face",
+          bio: "Lifehouse are a rock band known for their emotional ballads and as pioneers of the 2000s post-grunge scene."
+        },
+        song2: {
+          title: "It's Been Awhile",
+          artist: "Staind",
+          album: "Break the Cycle",
+          bio: "Staind are a rock band known for their emotional lyrics and as pioneers of the 2000s alternative metal scene."
+        },
+        song3: {
+          title: "All for You",
+          artist: "Janet Jackson",
+          album: "All for You",
+          bio: "Janet Jackson's influence on pop culture and music made her one of the most iconic artists of the 1980s, 1990s, and 2000s."
+        }
+      },
+      2002: {
+        song1: {
+          title: "How You Remind Me",
+          artist: "Nickelback",
+          album: "Silver Side Up",
+          bio: "Nickelback are a rock band known for their post-grunge sound and as one of the best-selling bands of the 2000s."
+        },
+        song2: {
+          title: "Foolish",
+          artist: "Ashanti",
+          album: "Ashanti",
+          bio: "Ashanti is a singer known for her powerful voice and as a pioneer of the 2000s R&B and hip-hop scene."
+        },
+        song3: {
+          title: "Hot in Herre",
+          artist: "Nelly",
+          album: "Nellyville",
+          bio: "Nelly is a rapper known for his catchy hits and as a pioneer of the 2000s hip-hop scene."
+        }
+      },
+      2003: {
+        song1: {
+          title: "In da Club",
+          artist: "50 Cent",
+          album: "Get Rich or Die Tryin'",
+          bio: "50 Cent is a rapper known for his influential music and as a pioneer of the 2000s hip-hop scene."
+        },
+        song2: {
+          title: "Crazy in Love",
+          artist: "Beyoncé feat. Jay-Z",
+          album: "Dangerously in Love",
+          bio: "Beyoncé is a singer known for her powerful voice and as a pop and R&B icon, while Jay-Z is a rapper and cultural icon."
+        },
+        song3: {
+          title: "Where Is the Love?",
+          artist: "The Black Eyed Peas",
+          album: "Elephunk",
+          bio: "The Black Eyed Peas are a hip-hop group known for their innovative sound and as pioneers of the 2000s pop and hip-hop scene."
+        }
+      },
+      2004: {
+        song1: {
+          title: "Yeah!",
+          artist: "Usher feat. Lil Jon & Ludacris",
+          album: "Confessions",
+          bio: "Usher is a singer known for his smooth voice and as a pioneer of the 2000s R&B and pop scene."
+        },
+        song2: {
+          title: "Burn",
+          artist: "Usher",
+          album: "Confessions",
+          bio: "Usher's 'Confessions' album became a global phenomenon, showcasing his talent as a singer and performer."
+        },
+        song3: {
+          title: "If I Ain't Got You",
+          artist: "Alicia Keys",
+          album: "The Diary of Alicia Keys",
+          bio: "Alicia Keys is a singer-songwriter known for her powerful voice and as a pioneer of the 2000s R&B and soul scene."
+        }
+      },
+      2005: {
+        song1: {
+          title: "We Belong Together",
+          artist: "Mariah Carey",
+          album: "The Emancipation of Mimi",
+          bio: "Mariah Carey is a singer known for her five-octave vocal range and as a pop and R&B icon."
+        },
+        song2: {
+          title: "Hollaback Girl",
+          artist: "Gwen Stefani",
+          album: "Love. Angel. Music. Baby.",
+          bio: "Gwen Stefani is a singer known for her powerful voice and as a pop and fashion icon."
+        },
+        song3: {
+          title: "Since U Been Gone",
+          artist: "Kelly Clarkson",
+          album: "Breakaway",
+          bio: "Kelly Clarkson is a singer known for her powerful voice and as a pioneer of the 2000s pop and rock scene."
+        }
+      },
+      2006: {
+        song1: {
+          title: "Bad Day",
+          artist: "Daniel Powter",
+          album: "Daniel Powter",
+          bio: "Daniel Powter is a singer-songwriter known for his emotional ballads and as a one-hit wonder of the 2000s."
+        },
+        song2: {
+          title: "Temperature",
+          artist: "Sean Paul",
+          album: "The Trinity",
+          bio: "Sean Paul is a dancehall artist known for his catchy hits and as a pioneer of the 2000s reggae-pop scene."
+        },
+        song3: {
+          title: "Promiscuous",
+          artist: "Nelly Furtado feat. Timbaland",
+          album: "Loose",
+          bio: "Nelly Furtado is a singer known for her innovative sound and as a pioneer of the 2000s pop and R&B scene."
+        }
+      },
+      2007: {
+        song1: {
+          title: "Irreplaceable",
+          artist: "Beyoncé",
+          album: "B'Day",
+          bio: "Beyoncé is a singer known for her powerful voice and as a pop and R&B icon of the 2000s and 2010s."
+        },
+        song2: {
+          title: "Umbrella",
+          artist: "Rihanna feat. Jay-Z",
+          album: "Good Girl Gone Bad",
+          bio: "Rihanna is a singer known for her powerful voice and as a pop and R&B icon, while Jay-Z is a rapper and cultural icon."
+        },
+        song3: {
+          title: "Crank That (Soulja Boy)",
+          artist: "Soulja Boy",
+          album: "souljaboytellem.com",
+          bio: "Soulja Boy is a rapper known for his catchy hits and as a pioneer of the 2000s hip-hop and dance scene."
+        }
+      },
+      2008: {
+        song1: {
+          title: "Low",
+          artist: "Flo Rida feat. T-Pain",
+          album: "Mail on Sunday",
+          bio: "Flo Rida is a rapper known for his catchy hits and as a pioneer of the 2000s hip-hop and pop scene."
+        },
+        song2: {
+          title: "Bleeding Love",
+          artist: "Leona Lewis",
+          album: "Spirit",
+          bio: "Leona Lewis is a singer known for her powerful voice and as a pioneer of the 2000s pop and R&B scene."
+        },
+        song3: {
+          title: "No One",
+          artist: "Alicia Keys",
+          album: "As I Am",
+          bio: "Alicia Keys' soulful voice and emotional ballads made her one of the most respected artists of the 2000s."
+        }
+      },
+      2009: {
+        song1: {
+          title: "Boom Boom Pow",
+          artist: "The Black Eyed Peas",
+          album: "The E.N.D.",
+          bio: "The Black Eyed Peas are a hip-hop group known for their innovative sound and as pioneers of the 2000s pop and hip-hop scene."
+        },
+        song2: {
+          title: "Poker Face",
+          artist: "Lady Gaga",
+          album: "The Fame",
+          bio: "Lady Gaga is a singer known for her powerful voice, innovative music, and as a pop and cultural icon."
+        },
+        song3: {
+          title: "I Gotta Feeling",
+          artist: "The Black Eyed Peas",
+          album: "The E.N.D.",
+          bio: "The Black Eyed Peas' influence on pop culture and music made them one of the most iconic groups of the 2000s."
+        }
+      },
+      2010: {
+        song1: {
+          title: "Tik Tok",
+          artist: "Kesha",
+          album: "Animal",
+          bio: "Kesha is a singer known for her powerful voice and as a pioneer of the 2010s pop and dance scene."
+        },
+        song2: {
+          title: "Love the Way You Lie",
+          artist: "Eminem feat. Rihanna",
+          album: "Recovery",
+          bio: "Eminem is a rapper known for his lyrical prowess, while Rihanna is a singer known for her powerful voice and as a pop and R&B icon."
+        },
+        song3: {
+          title: "Dynamite",
+          artist: "Taio Cruz",
+          album: "Rokstarr",
+          bio: "Taio Cruz is a singer known for his catchy hits and as a pioneer of the 2010s pop and dance scene."
+        }
+      },
+      2011: {
+        song1: {
+          title: "Rolling in the Deep",
+          artist: "Adele",
+          album: "21",
+          bio: "Adele is a singer known for her powerful voice and as a pop and soul icon of the 2010s."
+        },
+        song2: {
+          title: "Party Rock Anthem",
+          artist: "LMFAO feat. Lauren Bennett & GoonRock",
+          album: "Sorry for Party Rocking",
+          bio: "LMFAO were a duo known for their energetic hits and as pioneers of the 2010s party and dance scene."
+        },
+        song3: {
+          title: "E.T.",
+          artist: "Katy Perry feat. Kanye West",
+          album: "Teenage Dream",
+          bio: "Katy Perry is a singer known for her powerful voice and as a pop icon, while Kanye West is a rapper and cultural icon."
+        }
+      },
+      2012: {
+        song1: {
+          title: "Somebody That I Used to Know",
+          artist: "Gotye feat. Kimbra",
+          album: "Making Mirrors",
+          bio: "Gotye is a singer-songwriter known for his innovative sound, while Kimbra is a singer known for her unique voice."
+        },
+        song2: {
+          title: "Call Me Maybe",
+          artist: "Carly Rae Jepsen",
+          album: "Kiss",
+          bio: "Carly Rae Jepsen is a singer known for her catchy hits and as a pioneer of the 2010s pop scene."
+        },
+        song3: {
+          title: "We Are Young",
+          artist: "fun. feat. Janelle Monáe",
+          album: "Some Nights",
+          bio: "fun. were a band known for their anthemic hits, while Janelle Monáe is a singer known for her innovative music and style."
+        }
+      },
+      2013: {
+        song1: {
+          title: "Thrift Shop",
+          artist: "Macklemore & Ryan Lewis feat. Wanz",
+          album: "The Heist",
+          bio: "Macklemore & Ryan Lewis are a duo known for their innovative sound and as pioneers of the 2010s hip-hop and pop scene."
+        },
+        song2: {
+          title: "Blurred Lines",
+          artist: "Robin Thicke feat. T.I. & Pharrell",
+          album: "Blurred Lines",
+          bio: "Robin Thicke is a singer known for his smooth voice, while T.I. and Pharrell are rappers and producers known for their influence on hip-hop and pop."
+        },
+        song3: {
+          title: "Roar",
+          artist: "Katy Perry",
+          album: "Prism",
+          bio: "Katy Perry is a singer known for her powerful voice and as a pop icon of the 2010s."
+        }
+      },
+      2014: {
+        song1: {
+          title: "Happy",
+          artist: "Pharrell Williams",
+          album: "G I R L",
+          bio: "Pharrell Williams is a singer and producer known for his innovative music and as a cultural icon."
+        },
+        song2: {
+          title: "All About That Bass",
+          artist: "Meghan Trainor",
+          album: "Title",
+          bio: "Meghan Trainor is a singer known for her catchy hits and as a pioneer of the 2010s pop scene."
+        },
+        song3: {
+          title: "Shake It Off",
+          artist: "Taylor Swift",
+          album: "1989",
+          bio: "Taylor Swift is a singer-songwriter known for her powerful voice and as a pop and country icon."
+        }
+      },
+      2015: {
+        song1: {
+          title: "Uptown Funk",
+          artist: "Mark Ronson feat. Bruno Mars",
+          album: "Uptown Special",
+          bio: "Mark Ronson is a producer known for his innovative sound, while Bruno Mars is a singer known for his powerful voice and as a pop icon."
+        },
+        song2: {
+          title: "See You Again",
+          artist: "Wiz Khalifa feat. Charlie Puth",
+          album: "Furious 7",
+          bio: "Wiz Khalifa is a rapper known for his catchy hits, while Charlie Puth is a singer known for his smooth voice."
+        },
+        song3: {
+          title: "Hello",
+          artist: "Adele",
+          album: "25",
+          bio: "Adele is a singer known for her powerful voice and as a pop and soul icon of the 2010s."
+        }
+      },
+      2016: {
+        song1: {
+          title: "Love Yourself",
+          artist: "Justin Bieber",
+          album: "Purpose",
+          bio: "Justin Bieber is a singer known for his powerful voice and as a pop icon of the 2010s."
+        },
+        song2: {
+          title: "One Dance",
+          artist: "Drake feat. Wizkid & Kyla",
+          album: "Views",
+          bio: "Drake is a rapper known for his influential music, while Wizkid and Kyla are singers known for their unique voices."
+        },
+        song3: {
+          title: "Closer",
+          artist: "The Chainsmokers feat. Halsey",
+          album: "Collage",
+          bio: "The Chainsmokers are a DJ duo known for their catchy hits, while Halsey is a singer known for her powerful voice."
+        }
+      },
+      2017: {
+        song1: {
+          title: "Shape of You",
+          artist: "Ed Sheeran",
+          album: "÷ (Divide)",
+          bio: "Ed Sheeran is a singer-songwriter known for his powerful voice and as a pop icon of the 2010s."
+        },
+        song2: {
+          title: "Despacito",
+          artist: "Luis Fonsi & Daddy Yankee feat. Justin Bieber",
+          album: "Vida",
+          bio: "Luis Fonsi and Daddy Yankee are singers known for their Latin pop hits, while Justin Bieber is a pop icon."
+        },
+        song3: {
+          title: "Humble.",
+          artist: "Kendrick Lamar",
+          album: "DAMN.",
+          bio: "Kendrick Lamar is a rapper known for his lyrical prowess and as a cultural icon of the 2010s."
+        }
+      },
+      2018: {
+        song1: {
+          title: "God's Plan",
+          artist: "Drake",
+          album: "Scorpion",
+          bio: "Drake is a rapper known for his influential music and as a cultural icon of the 2010s."
+        },
+        song2: {
+          title: "Perfect",
+          artist: "Ed Sheeran",
+          album: "÷ (Divide)",
+          bio: "Ed Sheeran's powerful voice and emotional ballads made him one of the most successful artists of the 2010s."
+        },
+        song3: {
+          title: "This Is America",
+          artist: "Childish Gambino",
+          album: "This Is America",
+          bio: "Childish Gambino is a rapper and singer known for his innovative music and as a cultural icon."
+        }
+      },
+      2019: {
+        song1: {
+          title: "Old Town Road",
+          artist: "Lil Nas X feat. Billy Ray Cyrus",
+          album: "7",
+          bio: "Lil Nas X is a rapper known for his catchy hits, while Billy Ray Cyrus is a country singer and actor."
+        },
+        song2: {
+          title: "Bad Guy",
+          artist: "Billie Eilish",
+          album: "When We All Fall Asleep, Where Do We Go?",
+          bio: "Billie Eilish is a singer known for her unique voice and as a pop icon of the 2010s."
+        },
+        song3: {
+          title: "Señorita",
+          artist: "Shawn Mendes & Camila Cabello",
+          album: "Shawn Mendes",
+          bio: "Shawn Mendes and Camila Cabello are singers known for their powerful voices and as pop icons of the 2010s."
+        }
+      },
+      2020: {
+        song1: {
+          title: "Blinding Lights",
+          artist: "The Weeknd",
+          album: "After Hours",
+          bio: "The Weeknd is a singer known for his unique voice and as a pop and R&B icon of the 2010s and 2020s."
+        },
+        song2: {
+          title: "Watermelon Sugar",
+          artist: "Harry Styles",
+          album: "Fine Line",
+          bio: "Harry Styles is a singer known for his powerful voice and as a pop icon of the 2010s and 2020s."
+        },
+        song3: {
+          title: "Savage Love",
+          artist: "Jawsh 685 & Jason Derulo",
+          album: "Savage Love",
+          bio: "Jawsh 685 and Jason Derulo are singers known for their catchy hits and as pioneers of the 2020s pop scene."
+        }
+      },
+      2021: {
+        song1: {
+          title: "Levitating",
+          artist: "Dua Lipa feat. DaBaby",
+          album: "Future Nostalgia",
+          bio: "Dua Lipa is a singer known for her powerful voice and as a pop icon of the 2020s."
+        },
+        song2: {
+          title: "Stay",
+          artist: "The Kid LAROI & Justin Bieber",
+          album: "F*ck Love 3: Over You",
+          bio: "The Kid LAROI and Justin Bieber are singers known for their powerful voices and as pop icons of the 2020s."
+        },
+        song3: {
+          title: "Good 4 U",
+          artist: "Olivia Rodrigo",
+          album: "SOUR",
+          bio: "Olivia Rodrigo is a singer known for her powerful voice and as a pop icon of the 2020s."
+        }
+      },
+      2022: {
+        song1: {
+          title: "As It Was",
+          artist: "Harry Styles",
+          album: "Harry's House",
+          bio: "Harry Styles is a singer known for his powerful voice and as a pop icon of the 2020s."
+        },
+        song2: {
+          title: "First Class",
+          artist: "Jack Harlow",
+          album: "Come Home the Kids Miss You",
+          bio: "Jack Harlow is a rapper known for his catchy hits and as a pioneer of the 2020s hip-hop scene."
+        },
+        song3: {
+          title: "Super Freaky Girl",
+          artist: "Nicki Minaj",
+          album: "Pink Friday 2",
+          bio: "Nicki Minaj is a rapper known for her influential music and as a cultural icon of the 2010s and 2020s."
+        }
+      },
+      2023: {
+        song1: {
+          title: "Kill Bill",
+          artist: "SZA",
+          album: "SOS",
+          bio: "SZA is a singer known for her powerful voice and as an R&B icon of the 2020s."
+        },
+        song2: {
+          title: "Flowers",
+          artist: "Miley Cyrus",
+          album: "Endless Summer Vacation",
+          bio: "Miley Cyrus is a singer known for her powerful voice and as a pop icon of the 2010s and 2020s."
+        },
+        song3: {
+          title: "Last Night",
+          artist: "Morgan Wallen",
+          album: "One Thing at a Time",
+          bio: "Morgan Wallen is a singer known for his powerful voice and as a country icon of the 2020s."
+        }
+      },
+      2024: {
+        song1: {
+          title: "Houdini",
+          artist: "Dua Lipa",
+          album: "Radical Optimism",
+          bio: "Dua Lipa is a singer known for her powerful voice and as a pop icon of the 2020s."
+        },
+        song2: {
+          title: "Not Like Us",
+          artist: "Kendrick Lamar",
+          album: "Not Like Us",
+          bio: "Kendrick Lamar is a rapper known for his lyrical prowess and as a cultural icon of the 2010s and 2020s."
+        },
+        song3: {
+          title: "Lovin on Me",
+          artist: "Jack Harlow",
+          album: "Jackman.",
+          bio: "Jack Harlow is a rapper known for his catchy hits and as a pioneer of the 2020s hip-hop scene."
+        }
+      },
+      2025: {
+        song1: {
+          title: "Not Like Us",
+          artist: "Kendrick Lamar",
+          album: "Not Like Us",
+          bio: "Kendrick Lamar is a rapper known for his lyrical prowess and as a cultural icon of the 2010s and 2020s."
+        },
+        song2: {
+          title: "Golden",
+          artist: "Huntr/x (Ejae, Audrey Nuna, Rei Ami)",
+          album: "KPop Demon Hunters",
+          bio: "Huntr/x is a K-pop group known for their innovative sound and as pioneers of the 2020s K-pop scene."
+        },
+        song3: {
+          title: "Ordinary",
+          artist: "Alex Warren",
+          album: "Ordinary",
+          bio: "Alex Warren is a singer known for his unique voice and as a rising pop icon of the 2020s."
+        }
+      }
+    };
+
+    const yearSelect = document.getElementById('year');
+    const song1Content = document.getElementById('song1-content');
+    const song2Content = document.getElementById('song2-content');
+    const song3Content = document.getElementById('song3-content');
+
+    // Populate year dropdown
+    Object.keys(dataset).sort().forEach(year => {
+      const opt = document.createElement('option');
+      opt.value = year;
+      opt.textContent = year;
+      yearSelect.appendChild(opt);
+    });
+
+    // Fetch album cover from iTunes API
+    async function fetchAlbumCover(artist, album) {
+      try {
+        const response = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(artist)} ${encodeURIComponent(album)}&entity=album&limit=1`);
+        const data = await response.json();
+        if (data.results && data.results.length > 0) {
+          return data.results[0].artworkUrl100.replace('100x100', '500x500');
+        } else {
+          return 'https://via.placeholder.com/500x500/1f2937/ffffff?text=Album+Cover+Not+Found';
+        }
+      } catch (error) {
+        console.error('Error fetching album cover:', error);
+        return 'https://via.placeholder.com/500x500/1f2937/ffffff?text=Album+Cover+Error';
+      }
+    }
+
+    // Update song content
+    yearSelect.addEventListener('change', async () => {
+      const year = yearSelect.value;
+      const { song1, song2, song3 } = dataset[year];
+
+      song1Content.innerHTML = `<p class="text-gray-400 italic">Loading song data...</p>`;
+      song2Content.innerHTML = `<p class="text-gray-400 italic">Loading song data...</p>`;
+      song3Content.innerHTML = `<p class="text-gray-400 italic">Loading song data...</p>`;
+
+      const [cover1, cover2, cover3] = await Promise.all([
+        fetchAlbumCover(song1.artist, song1.album),
+        fetchAlbumCover(song2.artist, song2.album),
+        fetchAlbumCover(song3.artist, song3.album)
+      ]);
+
+      song1Content.innerHTML = `
+        <img src="${cover1}" alt="${song1.album}" class="album-cover mb-4 shadow-lg">
+        <h3 class="text-xl font-bold mb-2">${song1.title} by ${song1.artist}</h3>
+        <p class="bio">${song1.bio}</p>
+        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(song1.title + ' ' + song1.artist)}" target="_blank" class="youtube-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615-3c-3.032 0-9.09 1.879-10.828 7.63-1.738 5.751 1.275 13.08 7.615 14.816 6.34-1.737 10.398-8.065 7.615-14.816-1.738-5.751-7.796-7.63-10.828-7.63z"/>
+          </svg>
+          Watch on YouTube
+        </a>
+      `;
+      song2Content.innerHTML = `
+        <img src="${cover2}" alt="${song2.album}" class="album-cover mb-4 shadow-lg">
+        <h3 class="text-xl font-bold mb-2">${song2.title} by ${song2.artist}</h3>
+        <p class="bio">${song2.bio}</p>
+        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(song2.title + ' ' + song2.artist)}" target="_blank" class="youtube-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615-3c-3.032 0-9.09 1.879-10.828 7.63-1.738 5.751 1.275 13.08 7.615 14.816 6.34-1.737 10.398-8.065 7.615-14.816-1.738-5.751-7.796-7.63-10.828-7.63z"/>
+          </svg>
+          Watch on YouTube
+        </a>
+      `;
+      song3Content.innerHTML = `
+        <img src="${cover3}" alt="${song3.album}" class="album-cover mb-4 shadow-lg">
+        <h3 class="text-xl font-bold mb-2">${song3.title} by ${song3.artist}</h3>
+        <p class="bio">${song3.bio}</p>
+        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(song3.title + ' ' + song3.artist)}" target="_blank" class="youtube-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615-3c-3.032 0-9.09 1.879-10.828 7.63-1.738 5.751 1.275 13.08 7.615 14.816 6.34-1.737 10.398-8.065 7.615-14.816-1.738-5.751-7.796-7.63-10.828-7.63z"/>
+          </svg>
+          Watch on YouTube
+        </a>
+      `;
+    });
+  </script>
+</body>
+</html>
